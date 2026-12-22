@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+/* The page has two sides. Lilac is what people read; ink is what gets stored.
+   The seam between them is the only place the gradient appears. */
+:root {
+  --ink: #100e14;
+  --ink-2: #1a1722;
+  --rule: #2f2840;
+  --lilac: #cdbfff;
+  --lilac-2: #bcaaf8;
+  --mist: #ece7fb;
+  --mute: #a89fbd;
+  --cipher: #8f7bd6;
+  --violet: #5b2fc9;
+  --grad: #b794ff, #8b9cff 45%, #5ee8ff;
+  --edge: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1240px) / 2 + 3rem));
+  --sans: var(--font-sans-src), system-ui, sans-serif;
+  --mono: var(--font-mono-src), ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+@property --seam {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 66%;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--mist);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #5ee8ff;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Top bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-inline: var(--edge);
+}
+.wordmark {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.wordmark span {
+  color: var(--lilac-2);
+}
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  font-size: 0.975rem;
+}
+.bar nav a {
+  padding-block: 0.6rem;
+  color: var(--mute);
+}
+.bar nav a:hover {
+  color: #fff;
+}
+
+/* The split */
+.split {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: sweep 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+.split[data-moved="true"] {
+  animation: none;
+}
+@keyframes sweep {
+  from {
+    --seam: 100%;
+  }
+}
+.face {
+  display: flex;
+  align-items: center;
+  min-height: max(620px, calc(100svh - 64px));
+  padding-block: 3rem 5rem;
+}
+.face-plain {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.face-sealed {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-2);
+  color: var(--cipher);
+  clip-path: inset(0 0 0 var(--seam));
+  user-select: none;
+}
+.face-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+.title {
+  font-size: clamp(2.9rem, 7.4vw, 7rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+.lead {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  position: relative;
+}
+.lead .ghost {
+  visibility: hidden;
+}
+.lead .over {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+  font-weight: 600;
+}
+.actions a {
+  padding-block: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.actions .button {
+  padding-inline: 1.4rem;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+.actions .button:hover {
+  background: var(--violet);
+}
+.face-sealed .button {
+  background: var(--rule);
+  color: var(--cipher);
+}
+.chat {
+  display: grid;
+  gap: 1.35rem;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.who small {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.face-plain .who {
+  color: #43326f;
+}
+.face-sealed .who {
+  color: var(--mist);
+}
+.said {
+  display: block;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.caption {
+  position: absolute;
+  bottom: 1.5rem;
+  font-weight: 600;
+}
+.face-plain .caption {
+  left: var(--edge);
+}
+.face-sealed .caption {
+  right: var(--edge);
+  color: var(--mist);
+}
+
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--seam);
+  z-index: 2;
+  width: 48px;
+  margin-left: -24px;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.seam::before {
+  content: "";
+  position: absolute;
+  inset: 0 22px;
+  background: linear-gradient(180deg, var(--grad));
+}
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--grad));
+  color: var(--ink);
+  transition: scale 0.15s;
+}
+.seam:hover .knob {
+  scale: 1.1;
+}
+.seam:focus-visible {
+  outline: none;
+}
+.seam:focus-visible .knob {
+  outline: 3px solid var(--ink);
+  box-shadow: 0 0 0 6px #fff;
+}
+
+/* Seal it yourself */
+.seal {
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+.seal-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: 3rem;
+}
+.seal-head p {
+  color: var(--mute);
+}
+.seal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.write {
+  display: flex;
+  flex-direction: column;
+  background: var(--lilac);
+  color: var(--ink);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.write > label:first-child,
+.envelope h3 {
+  font-weight: 600;
+}
+.write textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 8.5rem;
+  margin-block: 0.5rem 1.25rem;
+  background: none;
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  resize: none;
+}
+.write :focus-visible {
+  outline-color: var(--violet);
+}
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 46px;
+  height: 26px;
+}
+.switch span {
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  border: 2px solid var(--ink);
+  background: radial-gradient(circle at 11px 50%, var(--ink) 7px, transparent 7.5px);
+}
+.switch input:checked + span {
+  background: var(--ink) radial-gradient(circle at 31px 50%, var(--lilac) 7px, transparent 7.5px);
+}
+.switch input:focus-visible + span {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+.envelope {
+  min-height: 25rem;
+  background: var(--ink-2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.envelope dl {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  font: 400 0.8rem/1.65 var(--mono);
+}
+.envelope dt {
+  color: var(--mute);
+}
+.envelope dd {
+  color: var(--lilac);
+  overflow-wrap: anywhere;
+}
+.readers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+}
+.readers li {
+  min-height: 8.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--ink-2);
+  color: var(--mute);
+}
+.readers li + li {
+  border-left: 2px solid var(--ink);
+}
+.readers h3 {
+  margin-bottom: 0.35rem;
+  color: var(--mist);
+  font-weight: 600;
+}
+.readers p {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.readers li[data-open="true"] {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.readers li[data-open="true"] h3 {
+  color: #43326f;
+}
+.fine {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+/* Today */
+.today {
+  background: var(--mist);
+  color: var(--ink);
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+}
+.today-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.today-copy p {
+  margin-top: 1.1rem;
+  max-width: 34rem;
+}
+.code {
+  min-width: 0;
+  background: var(--ink);
+  color: var(--mist);
+}
+.code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.75rem 0.35rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+.code button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+}
+.code button:hover {
+  color: #fff;
+}
+.code pre {
+  overflow-x: auto;
+  padding: 1.5rem;
+  font: 400 0.84rem/1.85 var(--mono);
+}
+.code code {
+  font: inherit;
+}
+.code em {
+  color: var(--lilac-2);
+  font-style: normal;
+}
+.today a {
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.status {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+.status-head img {
+  margin-bottom: 1.25rem;
+}
+.status dl > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid #c4b8e4;
+}
+.status dt {
+  font-weight: 700;
+}
+
+.foot {
+  padding-block: 2rem;
+  color: var(--mute);
+}
+.foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.foot a {
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Small screens: the seam lies flat and the sealed side is underneath */
+@media (max-width: 860px) {
+  .face {
+    min-height: 0;
+    padding-block: 2.5rem 6rem;
+  }
+  .face-grid,
+  .seal-head,
+  .seal-grid,
+  .today-grid,
+  .status {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .face-grid {
+    gap: 3rem;
+  }
+  .title {
+    font-size: clamp(2.9rem, 15.5vw, 6rem);
+  }
+  /* Both chats sit on the bottom edge, so they line up at the seam. */
+  .face-sealed {
+    align-items: flex-end;
+    clip-path: inset(var(--seam) 0 0 0);
+  }
+  .face-plain .caption {
+    display: none;
+  }
+  .face-sealed .caption {
+    right: auto;
+    left: var(--edge);
+  }
+  .seam {
+    top: var(--seam);
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    margin: -24px 0 0;
+    cursor: ns-resize;
+    /* The page still scrolls past the line; only the knob takes the drag. */
+    pointer-events: none;
+  }
+  .seam::before {
+    inset: 22px 0;
+    background: linear-gradient(90deg, var(--grad));
+  }
+  .knob {
+    top: 0;
+    left: auto;
+    right: 1.25rem;
+    margin: 0;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .envelope {
+    min-height: 0;
+  }
+  .readers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .readers li {
+    min-height: 0;
+  }
+  .readers li + li {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+}
+
+@media (max-width: 520px) {
+  .bar nav a:first-child {
+    display: none;
+  }
+  .status dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .split {
+    animation: none;
+  }
+  .knob {
+    transition: none;
+  }
+}
