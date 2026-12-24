@@ -8,7 +8,7 @@ const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono-src" });
 export const metadata: Metadata = {
   title: "ferrovyn.js: bots for end-to-end encrypted chat",
   description:
-    "The JavaScript library for Ferrovyn, the end-to-end encrypted chat app. In development.",
+    "The JavaScript library for Ferrovyn, the end-to-end encrypted chat app. Build bots that hold their own keys.",
   applicationName: "ferrovyn.js",
 };
 
