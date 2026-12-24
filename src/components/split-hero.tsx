@@ -13,7 +13,7 @@ const CHAT = [
 ];
 
 const LEAD =
-  "ferrovyn.js will be the JavaScript library for Ferrovyn, the end-to-end encrypted chat app. Your bot holds its own keys, so only the channel can read what it says.";
+  "ferrovyn.js is the JavaScript library for Ferrovyn, the end-to-end encrypted chat app. Your bot holds its own keys, so only the channel can read what it says.";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -44,10 +44,10 @@ function Face({ secret }: { secret?: boolean }) {
             {secret && <span className="over">{sealed(LEAD, 9)}</span>}
           </p>
           <p className="actions">
-            <a href={links.docs} className="button">
-              {show("Read the developer docs", 11)}
+            <a href="#start" className="button">
+              {show("Build your first bot", 11)}
             </a>
-            <a href={links.library}>{show("Follow the build", 12)}</a>
+            <a href={links.library}>{show("View on GitHub", 12)}</a>
           </p>
         </div>
 
