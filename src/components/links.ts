@@ -10,5 +10,5 @@ export const links = {
   npm: "https://www.npmjs.com/package/ferrovyn.js",
 };
 
-/** A file in public/, which GitHub Pages may serve from a sub-folder. */
+/** A file in public/, which may be served from a sub-folder. */
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
